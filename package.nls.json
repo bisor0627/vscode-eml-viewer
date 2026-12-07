@@ -1,0 +1,15 @@
+{
+  "displayName": "EML Viewer & Converter",
+  "description": "Open .eml mail files as a readable mail view, and convert .eml ↔ .html both ways without losing headers.",
+  "viewer.displayName": "EML Mail Viewer",
+  "cmd.toHtml": "Convert EML to HTML",
+  "cmd.toEml": "Convert HTML to EML",
+  "cmd.convert": "Convert EML ↔ HTML",
+  "cmd.openViewer": "Open in Mail Viewer",
+  "cfg.after": "What to do after a file is converted.",
+  "cfg.after.ask": "Ask each time",
+  "cfg.after.open": "Open it in VS Code",
+  "cfg.after.openExternal": "Open HTML in the browser (EML in VS Code)",
+  "cfg.after.nothing": "Do nothing",
+  "cfg.remote": "Load remote images in the mail viewer by default. Remote images can tell the sender that you opened the mail."
+}

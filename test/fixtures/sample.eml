@@ -1,0 +1,32 @@
+From: =?UTF-8?B?7ZWc6riAIOuztOuCuOyCrOuejA==?= <sender@example.com>
+To: =?UTF-8?Q?Ren=C3=A9?= <rene@example.org>, b@example.org
+Subject: =?ISO-8859-1?Q?Re=E7u_de_test?= and a long
+ folded subject line
+Date: Mon, 07 Dec 2026 10:00:00 +0900
+Message-ID: <fixture-1@example.com>
+X-Custom: keep me
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="outer-b"
+
+--outer-b
+Content-Type: multipart/related; boundary="rel-b"
+
+--rel-b
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><title>t</title></head><body><p>Bonjour Ren&eacute;,</p><img src="cid:logo@x"></body></html>
+--rel-b
+Content-Type: image/png
+Content-ID: <logo@x>
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==
+--rel-b--
+--outer-b
+Content-Type: application/pdf; name="invoice.pdf"
+Content-Disposition: attachment; filename="invoice.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjEKMSAwIG9iajw8Pj5lbmRvYmoKdHJhaWxlcjw8Pj4KJSVFT0YK
+--outer-b--

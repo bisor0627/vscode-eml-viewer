@@ -1,0 +1,159 @@
+{
+  "name": "eml-viewer-converter",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "eml",
+    "email",
+    "mail",
+    "mime",
+    "html",
+    "viewer",
+    "converter",
+    "rfc822"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "activationEvents": [],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "emlconv.viewer",
+        "displayName": "%viewer.displayName%",
+        "selector": [
+          {
+            "filenamePattern": "*.eml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "emlconv.toHtml",
+        "title": "%cmd.toHtml%",
+        "category": "EML",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "emlconv.toEml",
+        "title": "%cmd.toEml%",
+        "category": "EML",
+        "icon": "$(mail)"
+      },
+      {
+        "command": "emlconv.convert",
+        "title": "%cmd.convert%",
+        "category": "EML"
+      },
+      {
+        "command": "emlconv.openViewer",
+        "title": "%cmd.openViewer%",
+        "category": "EML",
+        "icon": "$(preview)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "emlconv.toEml",
+          "when": "resourceExtname =~ /^\\.html?$/i",
+          "group": "navigation"
+        },
+        {
+          "command": "emlconv.openViewer",
+          "when": "resourceExtname == .eml && activeCustomEditorId != emlconv.viewer",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "emlconv.toHtml",
+          "when": "resourceExtname == .eml",
+          "group": "7_modification@1"
+        },
+        {
+          "command": "emlconv.toEml",
+          "when": "resourceExtname =~ /^\\.html?$/i",
+          "group": "7_modification@1"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "emlconv.toHtml",
+          "when": "resourceExtname == .eml"
+        },
+        {
+          "command": "emlconv.toEml",
+          "when": "resourceExtname =~ /^\\.html?$/i"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "emlconv.toHtml",
+          "when": "resourceExtname == .eml"
+        },
+        {
+          "command": "emlconv.toEml",
+          "when": "resourceExtname =~ /^\\.html?$/i"
+        },
+        {
+          "command": "emlconv.openViewer",
+          "when": "resourceExtname == .eml"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "%displayName%",
+      "properties": {
+        "emlconv.afterConvert": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "open",
+            "openExternal",
+            "nothing"
+          ],
+          "enumDescriptions": [
+            "%cfg.after.ask%",
+            "%cfg.after.open%",
+            "%cfg.after.openExternal%",
+            "%cfg.after.nothing%"
+          ],
+          "default": "ask",
+          "description": "%cfg.after%"
+        },
+        "emlconv.loadRemoteImages": {
+          "type": "boolean",
+          "default": false,
+          "description": "%cfg.remote%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.js --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=dist/extension.js --minify",
+    "test": "node --test 'test/*.test.js'",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "dependencies": {
+    "postal-mime": "^4.2.1"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "displayName": "EML 뷰어 & 변환기",
+  "description": ".eml 메일 파일을 메일 화면으로 보고, 헤더를 잃지 않고 .eml ↔ .html로 서로 변환합니다.",
+  "viewer.displayName": "EML 메일 뷰어",
+  "cmd.toHtml": "EML → HTML로 변환",
+  "cmd.toEml": "HTML → EML로 변환",
+  "cmd.convert": "EML ↔ HTML 변환",
+  "cmd.openViewer": "메일 뷰어로 열기",
+  "cfg.after": "변환한 뒤에 할 동작.",
+  "cfg.after.ask": "매번 묻기",
+  "cfg.after.open": "VS Code에서 열기",
+  "cfg.after.openExternal": "HTML은 브라우저로 열기 (EML은 VS Code)",
+  "cfg.after.nothing": "아무것도 안 함",
+  "cfg.remote": "메일 뷰어에서 외부 이미지를 기본으로 불러옵니다. 외부 이미지를 불러오면 보낸 사람이 메일을 열었다는 걸 알 수 있어요."
+}
