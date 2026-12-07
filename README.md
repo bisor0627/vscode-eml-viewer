@@ -44,3 +44,8 @@ No Python or other tools needed. Works offline. UI in English and Korean.
 - `.html` 파일은 편집기 오른쪽 위 ✉ 버튼이나 우클릭 → **HTML → EML로 변환**으로 다시 메일 파일로 만들어요.
 - 메일 속 스크립트는 실행되지 않고, 외부 이미지는 **이미지 표시**를 누르기 전까지 막혀요.
 - 다시 eml로 바꿀 html이라면 맨 위 회색 헤더 박스는 지우지 마세요. 원래 헤더가 거기 들어 있어요.
+
+## Releasing (maintainers)
+
+Bump `version` in `package.json` and `CHANGELOG.md`, commit, then `git tag v<version> && git push origin main --tags`.
+`.github/workflows/publish.yml` tests and publishes with Marketplace Trusted Publishing (no token).
