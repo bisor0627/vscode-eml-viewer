@@ -3,8 +3,16 @@
   "displayName": "%displayName%",
   "description": "%description%",
   "version": "0.1.0",
-  "publisher": "local",
+  "publisher": "Biso",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bisor0627/vscode-eml-viewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bisor0627/vscode-eml-viewer/issues"
+  },
+  "homepage": "https://github.com/bisor0627/vscode-eml-viewer#readme",
   "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.80.0"
@@ -146,7 +154,8 @@
     "build": "esbuild src/extension.js --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=dist/extension.js --minify",
     "test": "node --test 'test/*.test.js'",
     "vscode:prepublish": "npm run build",
-    "package": "vsce package --allow-missing-repository"
+    "package": "vsce package --no-dependencies",
+    "publish": "vsce publish --no-dependencies"
   },
   "dependencies": {
     "postal-mime": "^4.2.1"
