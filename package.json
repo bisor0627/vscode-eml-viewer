@@ -153,7 +153,7 @@
   "scripts": {
     "build": "esbuild src/extension.js --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=dist/extension.js --minify",
     "test": "node --test 'test/*.test.js'",
-    "vscode:prepublish": "npm run build",
+    "vscode:prepublish": "esbuild src/extension.js --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=dist/extension.js --minify",
     "package": "vsce package --no-dependencies",
     "publish": "vsce publish --no-dependencies"
   },
